@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111426">
+<title>{% block title %}NovaSMM{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="{{url_for('static',filename='style.css')}}" rel="stylesheet"></head>
+<body>
+{% if me %}
+<aside class="sidebar" id="sidebar"><a class="brand" href="/"><span class="brand-mark">N</span><span>nova<span class="brand-light">smm</span><small>SOCIAL GROWTH PANEL</small></span></a>
+<div class="side-label">MENÜ</div><nav class="side-nav">
+<a href="/dashboard" class="{% if request.path=='/dashboard' %}active{% endif %}"><span>▦</span> Genel bakış</a>
+<a href="/order" class="{% if request.path=='/order' %}active{% endif %}"><span>＋</span> Yeni sipariş</a>
+<a href="/dashboard#orders"><span>◷</span> Sipariş geçmişi</a><a href="/"><span>▤</span> Servisler</a>
+<a href="/deposit" class="{% if request.path=='/deposit' %}active{% endif %}"><span>◈</span> Bakiye yükle</a><a href="/support" class="{% if request.path.startswith('/support') %}active{% endif %}"><span>✉</span> Destek merkezi</a>
+{% if me.role=='admin' %}<div class="side-label mt-4">YÖNETİM</div><a href="/admin" class="{% if request.path=='/admin' %}active{% endif %}"><span>⚙</span> Yönetim paneli</a><a href="/admin#support" class="{% if request.path.startswith('/admin/support') %}active{% endif %}"><span>✉</span> Destek talepleri</a>{% endif %}
+</nav><div class="side-bottom"><div class="side-help"><div class="help-icon">✦</div><b>Bir sorunuz mu var?</b><small>Destek ekibimizle iletişime geçin.</small><a href="/support">Destek al →</a></div><div class="user-mini"><div class="avatar">{{me.username[:1]|upper}}</div><div class="user-mini-text"><b>{{me.username}}</b><small>{{'Yönetici' if me.role=='admin' else 'Üye hesabı'}}</small></div><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button title="Çıkış">↗</button></form></div></div></aside>
+{% endif %}
+<div class="{% if me %}app-shell{% else %}public-shell{% endif %}">
+<header class="topbar"><button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="breadcrumb">NovaSMM <span>/</span> {% block crumb %}Panel{% endblock %}</div><div class="top-actions"><span class="status-pill"><i></i> Sistem aktif</span>{% if me %}<div class="top-user"><div class="avatar small-avatar">{{me.username[:1]|upper}}</div><span>{{me.username}}</span></div>{% else %}<a href="/login" class="top-link">Giriş yap</a><a href="/register" class="btn btn-primary btn-sm">Ücretsiz kayıt</a>{% endif %}</div></header>
+<main class="main-content">{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="alert alert-{{cat}} alert-dismissible fade show">{{msg}}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer class="footer">© 2026 NovaSMM <span>Güvenli sosyal medya yönetim paneli</span></footer></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
