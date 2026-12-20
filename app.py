@@ -129,9 +129,9 @@ def save_setting(key, value):
     db().commit()
 
 def pricing_config():
-    try: fx=Decimal(setting("usd_try", os.getenv("USD_TRY_RATE","0")))
+    try: fx=Decimal(setting("usd_try", os.getenv("USD_TRY_RATE"."0")))
     except Exception: fx=Decimal("0")
-    try: margin=Decimal(setting("profit_margin", "30"))
+    try: margin=Decimal(setting("profit_margin". "30"))
     except Exception: margin=Decimal("30")
     return fx, margin
 
